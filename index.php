@@ -70,5 +70,23 @@ unset($_SESSION['chyba_if'], $_SESSION['chyba_switch']);
         <button type="submit">Vypocitat (SWITCH)</button>
     </form>
 </section>
+
+<section>
+    <h2>Vetveni pomoc POST (predavani pres SESSION)</h2>
+    <?php if($chyba_post): ?>
+    <?=  $chyba_post ?>
+    <?php endif; ?>
+    <form action="vypocet_post.php" method="post">
+    <input type="text" name="cislo1" placeholder="Číslo 1" value="<?=  htmlspecialchars(string: $cislo1_post) ?>">
+        <input type="text" name="cislo2" placeholder="Číslo 2" value="<?=  htmlspecialchars(string: $cislo2_post) ?>">
+        <div class = "operace">
+            <label><input type="radio" name="operace" value="+" <?= $operace_post=="+"?"checked":"" ?>>Sčítání</label>
+            <label><input type="radio" name="operace" value="-" <?= $operace_post=="-"?"checked":"" ?>>Odčítání</label>
+            <label><input type="radio" name="operace" value="*" <?= $operace_post=="*"?"checked":"" ?>>Násobení</label>
+            <label><input type="radio" name="operace" value="/" <?= $operace_post=="/"?"checked":"" ?>>Dělení</label>
+        </div>
+        <button type="submit">Vypocitat (POST)</button>
+    </form>
+</section>
 </body>
 </html>
